@@ -1,0 +1,46 @@
+# =============================================================================
+# Drone Analysis System — Python Dependencies
+# Ubuntu 22.04 / RTX 4060 Laptop / Local Qwen2-VL-7B-AWQ
+# =============================================================================
+# Preferred install method: ./setup_ubuntu.sh
+# Manual install order:
+#   1. pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   2. pip install -r requirements.txt
+#   3. pip install flash-attn --no-build-isolation   (optional, recommended)
+# =============================================================================
+
+# ── Core CV & Detection ───────────────────────────────────────────────────────
+opencv-python>=4.8.0
+ultralytics>=8.2.0             # Includes YOLOv8-World (yolov8m-worldv2)
+numpy>=1.24.0
+Pillow>=10.0.0
+tqdm>=4.65.0
+
+# ── HuggingFace stack ─────────────────────────────────────────────────────────
+transformers>=4.45.0           # Qwen2VLForConditionalGeneration
+accelerate>=0.30.0             # device_map="cuda" helper
+tokenizers
+sentencepiece
+protobuf
+
+# ── Quantisation backends ─────────────────────────────────────────────────────
+autoawq                        # PRIMARY: Qwen2-VL-7B-Instruct-AWQ (4-bit, ~4.2 GB VRAM)
+bitsandbytes                   # FALLBACK: NF4 quantise-on-load
+
+# ── Qwen2-VL image utilities ──────────────────────────────────────────────────
+qwen-vl-utils                  # process_vision_info() for image pre-processing
+
+# ── Intel RealSense (optional — only needed if using a RealSense camera) ──────
+# Install either via pip or the official librealsense apt repo (see setup_ubuntu.sh)
+pyrealsense2                   # colour stream capture from D4xx/L500 cameras
+
+
+# Provides ~40% faster decoding on RTX 4060 (Ada Lovelace sm_89)
+# Requires CUDA toolkit headers; setup_ubuntu.sh handles this automatically.
+# Manual: pip install flash-attn --no-build-isolation
+
+# ── Profiling & Telemetry ─────────────────────────────────────────────────────
+psutil                         # CPU and RAM tracking
+pynvml                         # Detailed GPU metrics (Power, Temp, Util)
+matplotlib                     # Graph generation
+pandas                         # CSV parsing and rolling averages
